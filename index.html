@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gaurab Khatri | AI Researcher</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet" />
+  <style>
+:root {
+  --bg-color: #f7f4ed;
+  --card-bg: #fffdf8;
+  --text-primary: #282b27;
+  --text-secondary: #585b54;
+  --accent: #38675b;
+  --border: #e2dccf;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Patrick Hand', cursive;
+  background-color: var(--bg-color);
+  background-image:
+    radial-gradient(ellipse at 8% 4%, #e8eee6 0, transparent 32%),
+    linear-gradient(135deg, #f7f4ed 0%, #fbfaf6 55%, #efede5 100%);
+  color: var(--text-primary);
+  line-height: 1.6;
+  padding: 0 24px 48px;
+}
+
+.container {
+  max-width: 880px;
+  margin: 0 auto;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 24px 0 12px;
+  margin-bottom: 12px;
+}
+
+.profile-photo {
+  order: 2;
+  width: 144px;
+  height: 144px;
+  flex: 0 0 144px;
+  margin-left: auto;
+  object-fit: cover;
+  border-radius: 20px;
+  border: 3px solid var(--card-bg);
+  box-shadow: 0 0 0 1px var(--border);
+}
+
+.header-copy {
+  order: 1;
+  min-width: 0;
+}
+
+.profile-intro {
+  margin: 0 0 40px;
+  padding: 20px 24px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  color: var(--text-secondary);
+  font-size: 1.08rem;
+  box-shadow: 0 3px 12px rgba(62, 54, 38, 0.045);
+}
+
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 10px 0 12px;
+  background: var(--bg-color);
+  border-bottom: 1px solid var(--border);
+}
+
+.site-nav a {
+  padding: 6px 14px;
+  border-radius: 5px;
+  color: var(--accent);
+  font-size: 1rem;
+  text-decoration: none;
+}
+
+.site-nav .brand-mark {
+  margin-right: auto;
+  color: var(--text-primary);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 6px;
+  font-size: 1.05rem;
+}
+
+.site-nav a:hover,
+.site-nav a:focus-visible {
+  background: #edf4eb;
+  text-decoration: underline;
+}
+
+.header h1 {
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.subtitle {
+  font-size: 1.15rem;
+  color: var(--accent);
+  font-weight: 500;
+  margin-top: 4px;
+}
+
+.location {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  margin-top: 2px;
+}
+
+.section {
+  margin-bottom: 36px;
+  scroll-margin-top: 80px;
+}
+
+.section h2 {
+  font-size: 1.35rem;
+  font-weight: 600;
+  border-bottom: 2px solid var(--border);
+  padding-bottom: 10px;
+  margin-bottom: 20px;
+  color: var(--text-primary);
+}
+
+.experience-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 2px solid var(--border);
+  padding-bottom: 10px;
+  margin-bottom: 20px;
+}
+
+.experience-heading h2 {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.experience-duration {
+  flex: 0 0 auto;
+  padding: 4px 11px;
+  border: 1px solid #c9dbc6;
+  border-radius: 16px;
+  background: #edf4eb;
+  color: var(--accent);
+  font-size: 0.88rem;
+}
+
+.item {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-left: 3px solid #c9d8cc;
+  border-radius: 7px;
+  padding: 20px 22px;
+  margin-bottom: 16px;
+  box-shadow: 0 3px 10px rgba(62, 54, 38, 0.035);
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(62, 54, 38, 0.08);
+}
+
+.item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.education-award {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+}
+
+.education-award .date {
+  text-align: right;
+}
+
+.experience-company-heading,
+.timeline-role-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+
+.experience-company-heading h3 {
+  font-size: 1.2rem;
+}
+
+.experience-timeline {
+  position: relative;
+  margin: 18px 0 0 5px;
+  padding-left: 25px;
+}
+
+.experience-timeline::before {
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: 4px;
+  width: 2px;
+  background: #c9d8cc;
+  content: "";
+}
+
+.timeline-entry {
+  position: relative;
+  padding-bottom: 24px;
+}
+
+.timeline-entry:last-child {
+  padding-bottom: 0;
+}
+
+.timeline-entry::before {
+  position: absolute;
+  top: 7px;
+  left: -26px;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  background: var(--card-bg);
+  content: "";
+}
+
+.timeline-role-heading h4 {
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.research-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 18px;
+}
+
+.research-filter {
+  padding: 7px 13px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--card-bg);
+  color: var(--accent);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.95rem;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.research-filter[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fffdf8;
+}
+
+.research-filter:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.research-filter:hover:not([aria-pressed="true"]) {
+  background: #edf4eb;
+}
+
+.research-item[hidden] {
+  display: none;
+}
+
+.research-area {
+  margin-bottom: 4px;
+  color: var(--accent);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.item h4 {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.badge {
+  background: #edf4eb;
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 12px;
+  border: 1px solid #c9dbc6;
+}
+
+.date, .institution, .role-title {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.authors {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  margin-top: 6px;
+}
+
+.research-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.research-status {
+  padding: 2px 9px;
+  border: 1px solid #c9dbc6;
+  border-radius: 12px;
+  background: #edf4eb;
+  color: #355b38;
+  font-size: 0.82rem;
+}
+
+.research-status.completed {
+  border-color: var(--border);
+  background: #f3f0e9;
+  color: var(--text-secondary);
+}
+
+.modules {
+  margin-top: 8px;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
+.paper-link {
+  font-size: 0.92rem;
+  margin-top: 6px;
+}
+
+.description {
+  margin-top: 8px;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: #b7c9bd;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  text-decoration-color: currentColor;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.footer {
+  text-align: center;
+  margin-top: 48px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 0 16px 28px;
+  }
+
+  .container {
+    width: 100%;
+  }
+
+  .header {
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .site-nav {
+    gap: 2px;
+  }
+
+  .site-nav a {
+    padding: 6px 8px;
+    font-size: 0.95rem;
+  }
+
+  .research-filters {
+    gap: 6px;
+  }
+
+  .research-filter {
+    padding: 6px 10px;
+    font-size: 0.9rem;
+  }
+
+  .profile-photo {
+    width: 100px;
+    height: 100px;
+    flex-basis: 100px;
+    border-radius: 16px;
+  }
+
+  .header h1 {
+    font-size: 1.8rem;
+  }
+
+  .profile-intro {
+    padding: 16px 18px;
+    font-size: 1rem;
+  }
+
+  .item {
+    padding: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .item,
+  .research-filter {
+    transition: none;
+  }
+
+  .item:hover {
+    transform: none;
+  }
+}
+  </style>
+</head>
+<body>
+  <div class="container" id="top">
+    <nav class="site-nav" aria-label="Main navigation">
+      <a class="brand-mark" href="#top" aria-label="Back to top">gk.</a>
+      <a href="#research">Research</a>
+      <a href="#professional-experience">Professional Experience</a>
+      <a href="gaurabCV.pdf" download="gaurabCV.pdf">CV</a>
+    </nav>
+
+    <header class="header">
+      <img class="profile-photo" src="profile.jpeg" alt="Gaurab Khatri" />
+      <div class="header-copy">
+        <h1>Gaurab Khatri</h1>
+        <p class="subtitle">Low-Resource Language &amp; Speech AI Researcher</p>
+        <p class="location">Kathmandu, Nepal</p>
+        <div class="social-links">
+          <a href="https://www.linkedin.com/in/gaurab-khatri-0724/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://github.com/gaurabkhatri61" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
+    </header>
+
+    <p class="profile-intro">
+    I am a Low-Resource Language and Speech AI Researcher at Diyo AI with a First Class Honours degree in Computer Systems Engineering from the University of Sunderland. My research focuses on building robust Automatic Speech Recognition (ASR) benchmarks, Devanagari grammatical error correction systems, and multilingual NLP pipelines for under-represented languages.     </p>
+    <section class="section" id="research">
+      <h2>Research Experience</h2>
+
+      <div class="research-filters" role="group" aria-label="Filter research by area">
+        <button class="research-filter" type="button" data-filter="all" aria-pressed="true">All</button>
+        <button class="research-filter" type="button" data-filter="speech" aria-pressed="false">Speech AI</button>
+        <button class="research-filter" type="button" data-filter="nlp" aria-pressed="false">Natural Language Processing</button>
+        <button class="research-filter" type="button" data-filter="ai" aria-pressed="false">AI &amp; Hallucination Mitigation</button>
+      </div>
+
+      <div class="item research-item" data-category="speech">
+        <p class="research-area">Speech AI</p>
+        <h4>Benchmarking Automatic Speech Recognition Models under Real-World Nepali Conditions</h4>
+        <p class="authors">Gaurab Khatri</p>
+        <p class="research-meta">
+          <span class="research-status">Ongoing</span>
+          <span>Supervisors: Dr. Ajad Chhttkuli &amp; Dr. Suman Raj Bista</span>
+        </p>
+      </div>
+
+      <div class="item research-item" data-category="nlp">
+        <p class="research-area">Natural Language Processing</p>
+        <h4>Post-Processing Grammatical Error Correction for Low-Resource Devanagari Script: A Dedicated Benchmark and Multi-Platform AI Proofreading System</h4>
+        <p class="authors">Gaurab Khatri</p>
+        <p class="research-meta"><span class="research-status">Ongoing</span></p>
+      </div>
+
+      <div class="item research-item" data-category="nlp">
+        <p class="research-area">Natural Language Processing</p>
+        <h4>A Multilingual NLP Pipeline for Aspect-Based Sentiment Analysis of Code-Mixed Nepali-English Tourism Reviews</h4>
+        <p class="authors">Gaurab Khatri</p>
+        <p class="research-meta"><span class="research-status">Ongoing</span></p>
+        <p class="paper-link"><a href="https://doi.org/10.5281/zenodo.24919846" target="_blank" rel="noopener">View paper (DOI)</a></p>
+      </div>
+
+      <div class="item research-item" data-category="ai">
+        <p class="research-area">AI &amp; Hallucination Mitigation</p>
+        <h4>Internal Structural Probes vs. External Behavioral Alignment: A Systematic Comparative Review of Hallucination Mitigation Paradigms for Real-World Deployment</h4>
+        <p class="authors">Gaurab Khatri</p>
+        <p class="research-meta"><span class="research-status completed">Completed</span></p>
+        <p class="paper-link"><a href="https://doi.org/10.5281/ZENODO.22765352" target="_blank" rel="noopener">View paper (DOI)</a></p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Education</h2>
+      <div class="item">
+        <div class="item-header">
+          <h3>BSc (Hons) Computer Systems Engineering</h3>
+          <div class="education-award">
+            <span class="badge">First Class Honours</span>
+            <span class="date">2024 – 2028</span>
+          </div>
+        </div>
+        <p class="institution">University of Sunderland (ISMT College)</p>
+        <p class="modules"><strong>Key modules:</strong> Artificial Intelligence, Research, Advanced Data Technologies, Machine Learning, Cloud Computing</p>
+      </div>
+    </section>
+
+    <section class="section" id="professional-experience">
+      <div class="experience-heading">
+        <h2>Professional Experience</h2>
+        <span class="experience-duration" data-experience-duration></span>
+      </div>
+      <div class="item experience-card">
+        <div class="experience-company-heading">
+          <h3>Diyo AI</h3>
+          <span class="date">Oct 2025 – Present</span>
+        </div>
+        <div class="experience-timeline">
+          <article class="timeline-entry" data-experience-start="2026-08">
+            <div class="timeline-role-heading">
+              <h4>Junior AI Research &amp; QA Associate</h4>
+              <span class="date">Aug 2026 – Present</span>
+            </div>
+            <p class="role-title">Full-time</p>
+            <p class="description">
+              Leading data curation, benchmarking multi-accent ASR models, standardizing speech datasets across Nepali and indigenous languages, and performing quality assurance across production platforms.
+            </p>
+          </article>
+          <article class="timeline-entry" data-experience-start="2025-10" data-experience-end="2026-08">
+            <div class="timeline-role-heading">
+              <h4>Machine Learning Intern</h4>
+              <span class="date">Oct 2025 – Aug 2026</span>
+            </div>
+            <p class="description">
+              Prepared high-quality machine learning datasets through cleaning, preprocessing, and audio annotation; enhanced recordings with noise reduction and transcribed, translated, and proofread Tamang and Nepali Parliament data. Supported robust speech recognition across diverse datasets and developed intent classification for a RAG chatbot to improve query routing and response accuracy.
+            </p>
+          </article>
+        </div>
+      </div>
+      <div class="item experience-card">
+        <div class="experience-company-heading">
+          <h3>Diyo.AI</h3>
+          <span class="date">Dec 2022 – Jan 2023</span>
+        </div>
+        <div class="experience-timeline">
+          <article class="timeline-entry" data-experience-start="2022-12" data-experience-end="2023-01">
+            <div class="timeline-role-heading">
+              <h4>Python Programmer Intern</h4>
+            </div>
+            <p class="description">
+              Developed Python scripts to implement business logic, streamline data processing, and support reliable, efficient application performance.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>&copy; 2026 Gaurab Khatri</p>
+    </footer>
+  </div>
+  <script>
+    const filterButtons = document.querySelectorAll(".research-filter");
+    const researchItems = document.querySelectorAll(".research-item");
+
+    filterButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const selectedFilter = button.dataset.filter;
+
+        filterButtons.forEach((filterButton) => {
+          filterButton.setAttribute("aria-pressed", String(filterButton === button));
+        });
+
+        researchItems.forEach((item) => {
+          item.hidden = selectedFilter !== "all" && item.dataset.category !== selectedFilter;
+        });
+      });
+    });
+
+    const experienceDuration = document.querySelector("[data-experience-duration]");
+    const currentMonth = new Date().getFullYear() * 12 + new Date().getMonth();
+    const totalExperienceMonths = [...document.querySelectorAll("[data-experience-start]")]
+      .reduce((total, entry) => {
+        const [startYear, startMonth] = entry.dataset.experienceStart.split("-").map(Number);
+        const endParts = entry.dataset.experienceEnd?.split("-").map(Number);
+        const endMonth = endParts
+          ? endParts[0] * 12 + endParts[1] - 1
+          : currentMonth;
+        return total + Math.max(0, endMonth - (startYear * 12 + startMonth - 1));
+      }, 0);
+    const years = Math.floor(totalExperienceMonths / 12);
+    experienceDuration.textContent = years > 0
+      ? `${years} ${years === 1 ? "year" : "years"} of experience`
+      : "Less than a year of experience";
+  </script>
+</body>
+</html>

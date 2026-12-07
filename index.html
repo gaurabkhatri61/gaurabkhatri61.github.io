@@ -7,21 +7,74 @@
   <link rel="stylesheet" href="styles.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet" />
 </head>
 <body>
-  <div class="container">
+  <div class="container" id="top">
+    <nav class="site-nav" aria-label="Main navigation">
+      <a class="brand-mark" href="#top" aria-label="Back to top">gk.</a>
+      <a href="#research">Research</a>
+      <a href="#professional-experience">Professional Experience</a>
+      <a href="gaurabCV.pdf" download="gaurabCV.pdf">CV</a>
+    </nav>
+
     <header class="header">
-      <h1>Gaurab Khatri</h1>
-      <p class="subtitle">Low-Resource Language & Speech AI Researcher</p>
-      <p class="location">Kathmandu, Nepal</p>
+      <img class="profile-photo" src="profile.jpeg" alt="Gaurab Khatri" />
+      <div class="header-copy">
+        <h1>Gaurab Khatri</h1>
+        <p class="subtitle">Low-Resource Language &amp; Speech AI Researcher</p>
+        <p class="location">Kathmandu, Nepal</p>
+        <div class="social-links">
+          <a href="https://www.linkedin.com/in/gaurab-khatri-0724/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://github.com/gaurabkhatri61" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
     </header>
 
-    <section class="section">
-      <h2>About Me</h2>
-      <p>
-        I am a Low-Resource Language and Speech AI Researcher at Diyo AI with a First Class Honours degree in Computer Systems Engineering from the University of Sunderland. My research focuses on building robust Automatic Speech Recognition (ASR) benchmarks, Devanagari grammatical error correction systems, and multilingual NLP pipelines for under-represented languages. Outside of AI research, I am an avid football enthusiast—whether it's playing futsal or following live matches.
-      </p>
+    <p class="profile-intro">
+    I am a Low-Resource Language and Speech AI Researcher at Diyo AI with a First Class Honours degree in Computer Systems Engineering from the University of Sunderland. My research focuses on building robust Automatic Speech Recognition (ASR) benchmarks, Devanagari grammatical error correction systems, and multilingual NLP pipelines for under-represented languages.     </p>
+    <section class="section" id="research">
+      <h2>Research Experience</h2>
+
+      <div class="research-filters" role="group" aria-label="Filter research by area">
+        <button class="research-filter" type="button" data-filter="all" aria-pressed="true">All</button>
+        <button class="research-filter" type="button" data-filter="speech" aria-pressed="false">Speech AI</button>
+        <button class="research-filter" type="button" data-filter="nlp" aria-pressed="false">Natural Language Processing</button>
+        <button class="research-filter" type="button" data-filter="ai" aria-pressed="false">AI &amp; Hallucination Mitigation</button>
+      </div>
+
+      <div class="item research-item" data-category="speech">
+        <p class="research-area">Speech AI</p>
+        <h4>Benchmarking Automatic Speech Recognition Models under Real-World Nepali Conditions</h4>
+        <p class="authors">Gaurab Khatri</p>
+        <p class="research-meta">
+          <span class="research-status">Ongoing</span>
+          <span>Supervisors: Dr. Ajad Chhttkuli &amp; Dr. Suman Raj Bista</span>
+        </p>
+      </div>
+
+      <div class="item research-item" data-category="nlp">
+        <p class="research-area">Natural Language Processing</p>
+        <h4>Post-Processing Grammatical Error Correction for Low-Resource Devanagari Script: A Dedicated Benchmark and Multi-Platform AI Proofreading System</h4>
+        <p class="authors">Gaurab Khatri</p>
+        <p class="research-meta"><span class="research-status">Ongoing</span></p>
+      </div>
+
+      <div class="item research-item" data-category="nlp">
+        <p class="research-area">Natural Language Processing</p>
+        <h4>A Multilingual NLP Pipeline for Aspect-Based Sentiment Analysis of Code-Mixed Nepali-English Tourism Reviews</h4>
+        <p class="authors">Gaurab Khatri</p>
+        <p class="research-meta"><span class="research-status">Ongoing</span></p>
+        <p class="paper-link"><a href="https://doi.org/10.5281/zenodo.24919846" target="_blank" rel="noopener">View paper (DOI)</a></p>
+      </div>
+
+      <div class="item research-item" data-category="ai">
+        <p class="research-area">AI &amp; Hallucination Mitigation</p>
+        <h4>Internal Structural Probes vs. External Behavioral Alignment: A Systematic Comparative Review of Hallucination Mitigation Paradigms for Real-World Deployment</h4>
+        <p class="authors">Gaurab Khatri</p>
+        <p class="research-meta"><span class="research-status completed">Completed</span></p>
+        <p class="paper-link"><a href="https://doi.org/10.5281/ZENODO.22765352" target="_blank" rel="noopener">View paper (DOI)</a></p>
+      </div>
     </section>
 
     <section class="section">
@@ -29,62 +82,63 @@
       <div class="item">
         <div class="item-header">
           <h3>BSc (Hons) Computer Systems Engineering</h3>
-          <span class="badge">First Class Honours</span>
+          <div class="education-award">
+            <span class="badge">First Class Honours</span>
+            <span class="date">2024 – 2028</span>
+          </div>
         </div>
         <p class="institution">University of Sunderland (ISMT College)</p>
+        <p class="modules"><strong>Key modules:</strong> Artificial Intelligence, Research, Advanced Data Technologies, Machine Learning, Cloud Computing</p>
       </div>
     </section>
 
-    <section class="section">
-      <h2>Professional Experience</h2>
-      <div class="item">
-        <div class="item-header">
+    <section class="section" id="professional-experience">
+      <div class="experience-heading">
+        <h2>Professional Experience</h2>
+        <span class="experience-duration" data-experience-duration></span>
+      </div>
+      <div class="item experience-card">
+        <div class="experience-company-heading">
           <h3>Diyo AI</h3>
           <span class="date">Oct 2025 – Present</span>
         </div>
-        <p class="role-title">Machine Learning Intern & Junior AI Research & QA Associate</p>
-        <p class="description">
-          Joined Diyo AI as a Machine Learning Intern in October 2025 and transitioned to a full-time Junior AI Research and QA Associate in August 2026. Leading data curation, benchmarking multi-accent ASR models, standardizing speech datasets across Nepali and indigenous languages, and performing quality assurance across production platforms.
-        </p>
+        <div class="experience-timeline">
+          <article class="timeline-entry" data-experience-start="2026-08">
+            <div class="timeline-role-heading">
+              <h4>Junior AI Research &amp; QA Associate</h4>
+              <span class="date">Aug 2026 – Present</span>
+            </div>
+            <p class="role-title">Full-time</p>
+            <p class="description">
+              Leading data curation, benchmarking multi-accent ASR models, standardizing speech datasets across Nepali and indigenous languages, and performing quality assurance across production platforms.
+            </p>
+          </article>
+          <article class="timeline-entry" data-experience-start="2025-10" data-experience-end="2026-08">
+            <div class="timeline-role-heading">
+              <h4>Machine Learning Intern</h4>
+              <span class="date">Oct 2025 – Aug 2026</span>
+            </div>
+            <p class="description">
+              Prepared high-quality machine learning datasets through cleaning, preprocessing, and audio annotation; enhanced recordings with noise reduction and transcribed, translated, and proofread Tamang and Nepali Parliament data. Supported robust speech recognition across diverse datasets and developed intent classification for a RAG chatbot to improve query routing and response accuracy.
+            </p>
+          </article>
+        </div>
       </div>
-    </section>
-
-    <section class="section">
-      <h2>Research Experience & Projects</h2>
-      
-      <div class="item">
-        <h3>Benchmarking Automatic Speech Recognition Models under Real-World Nepali Conditions</h3>
-        <p class="meta"><strong>First Author:</strong> Gaurab Khatri | <strong>Supervisors:</strong> Dr. Ajad Chhttkuli & Dr. Suman Raj Bista | <strong>Status:</strong> Ongoing (Dataset Curation)</p>
-        <ul>
-          <li>Curating a multilingual speech dataset for benchmarking Automatic Speech Recognition (ASR) models under real-world Nepali conditions.</li>
-          <li>Developing a dataset collection strategy covering Nepali and indigenous languages, dialectal variation, code-mixed speech, acoustic conditions, and domain-specific vocabulary.</li>
-          <li>Integrating unreleased internal speech recordings with selected public datasets to minimize data leakage and support reliable model evaluation.</li>
-          <li>Designing dataset distribution and metadata specifications across language, dialect, gender, speaking speed, noise, and domain categories.</li>
-        </ul>
-      </div>
-
-      <div class="item">
-        <h3>Post-Processing Grammatical Error Correction for Low-Resource Devanagari Script: A Dedicated Benchmark and Multi-Platform AI Proofreading System</h3>
-        <p class="meta"><strong>Status:</strong> Ongoing</p>
-        <ul>
-          <li>Developing a grammatical error correction system for low-resource Devanagari-script text, including dataset curation, model fine-tuning, benchmarking, and deployment across web, mobile, and browser-extension platforms.</li>
-        </ul>
-      </div>
-
-      <div class="item">
-        <h3>A Multilingual NLP Pipeline for Aspect-Based Sentiment Analysis of Code-Mixed Nepali-English Tourism Reviews</h3>
-        <p class="meta"><strong>Status:</strong> Ongoing (pre-print available) | <strong>DOI:</strong> <a href="https://doi.org/10.5281/zenodo.24919846" target="_blank" rel="noopener">10.5281/zenodo.24919846</a></p>
-        <ul>
-          <li>Developing a multilingual NLP pipeline for aspect-based sentiment analysis of code-mixed Nepali-English tourism reviews to identify sentiment toward different aspects of tourism experiences.</li>
-        </ul>
-      </div>
-
-      <div class="item">
-        <h3>Internal Structural Probes vs. External Behavioral Alignment: A Systematic Comparative Review of Hallucination Mitigation Paradigms for Real-World Deployment</h3>
-        <p class="meta"><strong>Status:</strong> Completed (Academic) | <strong>DOI:</strong> <a href="https://doi.org/10.5281/ZENODO.22765352" target="_blank" rel="noopener">10.5281/ZENODO.22765352</a></p>
-        <ul>
-          <li>Conducted a comparative review of internal structural probing and external behavioral alignment approaches to hallucination mitigation, examining their methodologies, strengths, limitations, and suitability for real-world AI deployment.</li>
-        </ul>
+      <div class="item experience-card">
+        <div class="experience-company-heading">
+          <h3>Diyo.AI</h3>
+          <span class="date">Dec 2022 – Jan 2023</span>
+        </div>
+        <div class="experience-timeline">
+          <article class="timeline-entry" data-experience-start="2022-12" data-experience-end="2023-01">
+            <div class="timeline-role-heading">
+              <h4>Python Programmer Intern</h4>
+            </div>
+            <p class="description">
+              Developed Python scripts to implement business logic, streamline data processing, and support reliable, efficient application performance.
+            </p>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -92,5 +146,39 @@
       <p>&copy; 2026 Gaurab Khatri</p>
     </footer>
   </div>
+  <script>
+    const filterButtons = document.querySelectorAll(".research-filter");
+    const researchItems = document.querySelectorAll(".research-item");
+
+    filterButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const selectedFilter = button.dataset.filter;
+
+        filterButtons.forEach((filterButton) => {
+          filterButton.setAttribute("aria-pressed", String(filterButton === button));
+        });
+
+        researchItems.forEach((item) => {
+          item.hidden = selectedFilter !== "all" && item.dataset.category !== selectedFilter;
+        });
+      });
+    });
+
+    const experienceDuration = document.querySelector("[data-experience-duration]");
+    const currentMonth = new Date().getFullYear() * 12 + new Date().getMonth();
+    const totalExperienceMonths = [...document.querySelectorAll("[data-experience-start]")]
+      .reduce((total, entry) => {
+        const [startYear, startMonth] = entry.dataset.experienceStart.split("-").map(Number);
+        const endParts = entry.dataset.experienceEnd?.split("-").map(Number);
+        const endMonth = endParts
+          ? endParts[0] * 12 + endParts[1] - 1
+          : currentMonth;
+        return total + Math.max(0, endMonth - (startYear * 12 + startMonth - 1));
+      }, 0);
+    const years = Math.floor(totalExperienceMonths / 12);
+    experienceDuration.textContent = years > 0
+      ? `${years} ${years === 1 ? "year" : "years"} of experience`
+      : "Less than a year of experience";
+  </script>
 </body>
 </html>

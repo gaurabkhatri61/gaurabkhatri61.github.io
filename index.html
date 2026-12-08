@@ -372,17 +372,15 @@ body {
   color: var(--text-secondary);
   font-size: 0.95rem;
 }
-
-.paper-link {
-  font-size: 0.92rem;
-  margin-top: 6px;
+.links-container {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  flex-wrap: wrap;
 }
 
-.code-link {
-  font-size: 0.92rem;
-  margin-top: 6px;
-}
-
+.paper-link,
+.code-link,
 .model-link {
   font-size: 0.92rem;
   margin-top: 6px;
@@ -525,7 +523,7 @@ a:focus-visible {
         <p class="authors">Gaurab Khatri</p>
         <p class="research-meta">
           <span class="research-status">Ongoing</span>
-          ###<span>Supervisors: Dr. Ajad Chhttkuli &amp; Dr. Suman Raj Bista</span>
+          <span>Supervisors: Dr. Ajad Chhttkuli &amp; Dr. Suman Raj Bista</span>
         </p>
       </div>
 
@@ -540,10 +538,21 @@ a:focus-visible {
         <p class="research-area">Natural Language Processing</p>
         <h4>A Multilingual NLP Pipeline for Aspect-Based Sentiment Analysis of Code-Mixed Nepali-English Tourism Reviews</h4>
         <p class="authors">Gaurab Khatri</p>
-        <p class="research-meta"><span class="research-status">Ongoing</span></p>
-        <p class="paper-link"><a href="https://doi.org/10.5281/zenodo.24919846" target="_blank" rel="noopener">View paper</a></p>
-        <p class="code-link"><a href="https://github.com/gaurabkhatri61/tourism-analysis-pipeline" target="_blank" rel="noopener">View Code</a></p>
-        <p class="model-link"><a href="https://huggingface.co/gaurab01/tourism-analysis-models" target="_blank" rel="noopener">View Model</a></p>
+        <p class="research-meta">
+          <span class="research-status">Ongoing</span>
+        </p>
+
+        <div class="links-container">
+            <p class="paper-link">
+                <a href="https://doi.org/10.5281/zenodo.24919846" target="_blank" rel="noopener">View Paper</a>
+            </p>
+            <p class="code-link">
+                <a href="https://github.com/gaurabkhatri61/tourism-analysis-pipeline" target="_blank" rel="noopener">View Code</a>
+            </p>
+            <p class="model-link">
+                <a href="https://huggingface.co/gaurab01/tourism-analysis-models" target="_blank" rel="noopener">View Model</a>
+            </p>
+        </div>
       </div>
 
       <div class="item research-item" data-category="ai">
